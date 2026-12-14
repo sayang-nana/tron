@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GRIDRUNNER // 3D Tron Territory Playground</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- In-Game HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top-left">
+          <div class="stat-card">
+            <span class="stat-label">RIBBON</span>
+            <span id="stat-territory" class="stat-value">18m</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">DEREZZED</span>
+            <span id="stat-kills" class="stat-value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">ALTITUDE</span>
+            <span id="stat-altitude" class="stat-value">0m</span>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="leaderboard">
+            <div class="lb-title">GRID DOMINANCE</div>
+            <div id="leaderboard-list"></div>
+          </div>
+          <button id="hud-invite-btn" class="invite-btn hidden">COPY INVITE LINK</button>
+        </div>
+
+        <div class="hud-bottom-center">
+          <div class="bottom-bars">
+            <div class="boost-container">
+              <div class="boost-header">
+                <span>TURBO BOOST</span>
+                <span id="boost-hint">[W / SHIFT]</span>
+              </div>
+              <div class="boost-bar-bg">
+                <div id="boost-bar-fill"></div>
+              </div>
+            </div>
+            <div id="disc-card" class="disc-container ready">
+              <div class="disc-ring"></div>
+              <div class="disc-info">
+                <span class="disc-title">DISC [E]</span>
+                <span id="disc-status" class="disc-status">READY</span>
+              </div>
+            </div>
+          </div>
+          <div class="controls-hint">
+            <span>STEER: <b>A / D</b></span>
+            <span>•</span>
+            <span>JUMP / FLY: <b>SPACE</b></span>
+            <span>•</span>
+            <span>BOOST: <b>W / SHIFT</b></span>
+            <span>•</span>
+            <span>DISC: <b>E / R-CLICK</b></span>
+          </div>
+        </div>
+
+        <div class="hud-bottom-left">
+          <canvas id="minimap" width="150" height="150"></canvas>
+        </div>
+
+        <div id="kill-feed"></div>
+        <div id="status-banner" class="status-banner hidden"></div>
+        <div id="skull-confirm" class="skull-confirm hidden">
+          <svg viewBox="0 0 64 64" class="skull-svg">
+            <path d="M32 8 C17 8 10 18 10 30 C10 37 14 42 18 45 L20 55 L44 55 L46 45 C50 42 54 37 54 30 C54 18 47 8 32 8 Z" />
+            <circle cx="23" cy="30" r="5" />
+            <circle cx="41" cy="30" r="5" />
+            <path d="M32 36 L29 42 L35 42 Z" />
+            <line x1="26" y1="48" x2="26" y2="55" />
+            <line x1="32" y1="48" x2="32" y2="55" />
+            <line x1="38" y1="48" x2="38" y2="55" />
+          </svg>
+          <span id="skull-label">ELIMINATED</span>
+        </div>
+      </div>
+
+      <!-- Start / Game Over Overlay -->
+      <div id="overlay">
+        <div class="modal">
+          <div class="badge">3D NEON LIGHT-CYCLE ARENA</div>
+          <h1 class="title">GRID<span>RUNNER</span></h1>
+          <p id="overlay-subtitle" class="subtitle">
+            Collect glowing Energy Orbs to grow your light-ribbon. Cut in front of rivals so they
+            crash into your trail and explode into Mega Orbs—or launch off 3D ramps to jump right over theirs.
+          </p>
+
+          <div id="death-stats" class="death-stats hidden">
+            <div class="death-reason" id="death-reason">DEREZZED</div>
+            <div class="death-grid">
+              <div><span>PEAK RIBBON</span><b id="final-territory">0m</b></div>
+              <div><span>DEREZZES</span><b id="final-kills">0</b></div>
+              <div><span>SURVIVAL</span><b id="final-time">0s</b></div>
+            </div>
+          </div>
+
+          <div class="color-picker">
+            <span class="picker-label">SELECT LIGHT-CYCLE</span>
+            <div id="color-options" class="color-options"></div>
+          </div>
+
+          <div class="mp-inputs">
+            <input id="player-name-input" type="text" maxlength="14" placeholder="CALLSIGN (E.G. FLYNN)" />
+            <input id="room-code-input" type="text" maxlength="12" placeholder="ROOM CODE (E.G. GRID)" value="GRID" />
+          </div>
+
+          <div id="mp-error" class="mp-error hidden"></div>
+
+          <div class="btn-row">
+            <button id="play-btn" class="play-btn secondary-btn">SOLO (BOTS)</button>
+            <button id="join-btn" class="play-btn">JOIN ROOM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/game/main.js"></script>
+  </body>
+</html>
